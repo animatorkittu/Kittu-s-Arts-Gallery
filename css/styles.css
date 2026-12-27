@@ -1,0 +1,993 @@
+/* ==========================================================================
+   Kittu's Art Gallery — Exhibition Styling
+   Inspired by the Reference brochure photos:
+   - Muted slate-charcoal / dusty indigo-grey textured canvas
+   - Subtle flowing chalk-white brushstroke contour lines
+   - Vertical ragged charcoal-black edge band: "AN EXHIBITION OF PAINTINGS"
+   - Crisp matte-black thin frames around every painting
+   ========================================================================== */
+
+:root {
+  --bg-canvas: #484b59;
+  --bg-canvas-deep: #373a46;
+  --bg-canvas-light: #565a6a;
+  --band-dark: #15161b;
+  --frame-black: #131419;
+  --ink-light: #f3f1ec;
+  --ink-muted: #d1ced6;
+  --ink-subtle: #a9a7b4;
+  --accent-warm: #e6c68b;
+  --rule-hairline: rgba(243, 241, 236, 0.16);
+  --shadow-frame: 0 24px 54px rgba(10, 11, 16, 0.48), 0 6px 18px rgba(10, 11, 16, 0.32);
+  --shadow-frame-hover: 0 32px 68px rgba(8, 9, 14, 0.6), 0 10px 26px rgba(8, 9, 14, 0.42);
+  --rail-width: 78px;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-hand: "Caveat", "Segoe Script", cursive;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink-light);
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(ellipse 110% 80% at 62% 18%, rgba(107, 112, 132, 0.38) 0%, transparent 65%),
+    radial-gradient(ellipse 85% 70% at 24% 82%, rgba(45, 48, 60, 0.55) 0%, transparent 70%),
+    linear-gradient(155deg, #4f5363 0%, #444756 48%, #3c3f4c 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Flowing wispy chalk contour lines — directly echoing the Reference brochure */
+.bg-contours {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.24;
+  overflow: hidden;
+}
+
+.bg-contours svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Subtle organic paper grain */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.8'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   Signature Ragged Vertical Exhibition Rail (Left Margin)
+   ========================================================================== */
+
+.exhibition-rail {
+  position: fixed;
+  top: 0;
+  left: 18px;
+  bottom: 0;
+  width: var(--rail-width);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.exhibition-rail::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--band-dark);
+  clip-path: polygon(
+    14% 0%, 88% 0%,
+    95% 4%, 85% 9%, 94% 15%, 84% 22%, 96% 29%, 86% 36%, 93% 44%,
+    84% 51%, 95% 58%, 85% 65%, 94% 72%, 86% 79%, 96% 86%, 85% 93%, 92% 100%,
+    10% 100%,
+    18% 95%, 8% 89%, 16% 82%, 7% 74%, 17% 66%, 8% 58%, 16% 50%,
+    6% 42%, 17% 34%, 8% 26%, 16% 18%, 7% 10%, 15% 4%
+  );
+  opacity: 0.94;
+  box-shadow: 0 0 28px rgba(0, 0, 0, 0.38);
+}
+
+.exhibition-rail-text {
+  position: relative;
+  z-index: 1;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-hand);
+  font-size: clamp(1.35rem, 2.2vh, 2rem);
+  font-weight: 500;
+  letter-spacing: 0.19em;
+  color: rgba(246, 244, 238, 0.92);
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* ==========================================================================
+   Main Shell
+   ========================================================================== */
+
+.page-shell {
+  position: relative;
+  z-index: 1;
+  padding-left: calc(var(--rail-width) + 42px);
+  padding-right: clamp(20px, 4vw, 60px);
+}
+
+/* ==========================================================================
+   Site Header / Masthead
+   ========================================================================== */
+
+.masthead {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(44px, 7vh, 78px) 0 34px;
+  text-align: center;
+  border-bottom: 1px solid var(--rule-hairline);
+}
+
+.masthead-kicker {
+  font-family: var(--font-hand);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  color: var(--accent-warm);
+  letter-spacing: 0.06em;
+  margin: 0 0 8px;
+}
+
+.masthead-title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(2.4rem, 5.4vw, 4.25rem);
+  line-height: 1.04;
+  letter-spacing: 0.02em;
+  margin: 0;
+  color: var(--ink-light);
+}
+
+.masthead-subtitle {
+  margin: 14px auto 0;
+  max-width: 600px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.08rem, 1.6vw, 1.3rem);
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.masthead-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 22px;
+  margin-top: 22px;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+}
+
+.masthead-meta span::before {
+  content: "◆";
+  display: inline-block;
+  margin-right: 10px;
+  font-size: 0.52rem;
+  vertical-align: 0.18em;
+  color: var(--accent-warm);
+  opacity: 0.85;
+}
+
+.masthead-meta span:first-child::before {
+  display: none;
+}
+
+/* ==========================================================================
+   Filter Bar
+   ========================================================================== */
+
+.filter-bar {
+  max-width: 1080px;
+  margin: 28px auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.filter-btn {
+  appearance: none;
+  border: 1px solid rgba(243, 241, 236, 0.22);
+  background: rgba(21, 22, 27, 0.28);
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  padding: 9px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.24s ease, border-color 0.24s ease, color 0.24s ease, transform 0.24s ease;
+}
+
+.filter-btn:hover {
+  background: rgba(21, 22, 27, 0.56);
+  border-color: rgba(243, 241, 236, 0.45);
+  color: var(--ink-light);
+  transform: translateY(-1px);
+}
+
+.filter-btn.is-active {
+  background: var(--band-dark);
+  border-color: var(--accent-warm);
+  color: var(--accent-warm);
+}
+
+.filter-count {
+  font-size: 0.7rem;
+  opacity: 0.75;
+  margin-left: 5px;
+}
+
+/* ==========================================================================
+   Gallery Sequence — All 34 Paintings One After Another
+   ========================================================================== */
+
+.gallery-count-note {
+  max-width: 1080px;
+  margin: 26px auto 0;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--ink-subtle);
+  letter-spacing: 0.04em;
+}
+
+.gallery-sequence {
+  max-width: 1080px;
+  margin: 42px auto 96px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(56px, 9vw, 98px);
+}
+
+.exhibit-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.exhibit-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle editorial alternation inspired by brochure composition,
+   while keeping every painting strictly one after another */
+.exhibit-item.align-left {
+  align-items: flex-start;
+}
+
+.exhibit-item.align-center {
+  align-items: center;
+}
+
+.exhibit-item.align-right {
+  align-items: flex-end;
+}
+
+.exhibit-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  width: 100%;
+  max-width: 780px;
+}
+
+.exhibit-item.is-portrait .exhibit-link {
+  max-width: 490px;
+}
+
+/* Crisp matte-black exhibition frame */
+.painting-frame {
+  position: relative;
+  padding: 12px;
+  background: var(--frame-black);
+  box-shadow: var(--shadow-frame);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.painting-frame::after {
+  content: "";
+  position: absolute;
+  inset: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.painting-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #252730;
+}
+
+.exhibit-link:hover .painting-frame,
+.exhibit-link:focus-visible .painting-frame {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-frame-hover);
+}
+
+.exhibit-link:focus-visible {
+  outline: 2px solid var(--accent-warm);
+  outline-offset: 8px;
+}
+
+/* Gallery plaque below each framed painting */
+.exhibit-plaque {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 16px;
+  padding: 0 4px;
+}
+
+.exhibit-plaque-left {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.exhibit-index {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-warm);
+}
+
+.exhibit-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.2vw, 1.78rem);
+  font-weight: 500;
+  color: var(--ink-light);
+  line-height: 1.18;
+  transition: color 0.25s ease;
+}
+
+.exhibit-link:hover .exhibit-title {
+  color: #fff;
+}
+
+.exhibit-mood {
+  margin: 2px 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--ink-muted);
+}
+
+.exhibit-cta {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+  border-bottom: 1px solid rgba(243, 241, 236, 0.28);
+  padding-bottom: 3px;
+  white-space: nowrap;
+  transition: color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.exhibit-link:hover .exhibit-cta {
+  color: var(--accent-warm);
+  border-color: var(--accent-warm);
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.site-footer {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 36px 0 100px;
+  border-top: 1px solid var(--rule-hairline);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  color: var(--ink-subtle);
+  font-size: 0.82rem;
+}
+
+.footer-brand {
+  font-family: var(--font-hand);
+  font-size: 1.45rem;
+  color: var(--ink-light);
+}
+
+.footer-top-link {
+  color: var(--accent-warm);
+  text-decoration: none;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.74rem;
+  border-bottom: 1px solid rgba(230, 198, 139, 0.4);
+  padding-bottom: 2px;
+}
+
+.footer-top-link:hover {
+  border-color: var(--accent-warm);
+}
+
+.footer-contact-link {
+  color: var(--ink-light);
+  text-decoration: none;
+  font-size: 0.84rem;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid rgba(37, 211, 102, 0.55);
+  padding-bottom: 2px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.footer-contact-link:hover {
+  color: #6df09f;
+  border-color: #25d366;
+}
+
+/* ==========================================================================
+   WhatsApp Contact Me Buttons
+   ========================================================================== */
+
+.masthead-actions {
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 26px;
+  background: var(--band-dark);
+  color: var(--ink-light);
+  border: 1px solid rgba(37, 211, 102, 0.52);
+  border-radius: 999px;
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 26px rgba(10, 11, 16, 0.34);
+  transition: background 0.24s ease, border-color 0.24s ease, transform 0.24s ease, box-shadow 0.24s ease;
+}
+
+.whatsapp-btn:hover,
+.whatsapp-btn:focus-visible {
+  background: #1b2d23;
+  border-color: #25d366;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(8, 12, 10, 0.48);
+}
+
+.whatsapp-btn:focus-visible,
+.whatsapp-fab:focus-visible {
+  outline: 2px solid #25d366;
+  outline-offset: 4px;
+}
+
+.whatsapp-btn-block {
+  width: 100%;
+}
+
+.whatsapp-icon {
+  color: #25d366;
+  flex-shrink: 0;
+}
+
+.detail-contact {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rule-hairline);
+}
+
+.whatsapp-fab {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 20px;
+  background: rgba(18, 22, 24, 0.94);
+  color: var(--ink-light);
+  border: 1px solid rgba(37, 211, 102, 0.58);
+  border-radius: 999px;
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(8px);
+  transition: background 0.24s ease, border-color 0.24s ease, transform 0.24s ease;
+}
+
+.whatsapp-fab:hover {
+  background: #1b2d23;
+  border-color: #25d366;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 720px) {
+  .whatsapp-fab {
+    right: 16px;
+    bottom: 16px;
+    padding: 11px 16px;
+    font-size: 0.72rem;
+  }
+}
+
+/* ==========================================================================
+   Painting Detail Page (painting.html)
+   Painting on the LEFT side, Description ("My Painting" section) on RIGHT
+   ========================================================================== */
+
+.detail-topbar {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 28px 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--rule-hairline);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--ink-light);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.back-link:hover {
+  color: var(--accent-warm);
+  transform: translateX(-3px);
+}
+
+.detail-counter {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ink-muted);
+}
+
+.detail-layout {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(32px, 5vw, 56px) 0 72px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: clamp(32px, 5vw, 68px);
+  align-items: start;
+}
+
+/* Left Side: Artwork */
+.detail-artwork-col {
+  position: sticky;
+  top: 28px;
+}
+
+.detail-frame-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: zoom-in;
+  text-align: left;
+}
+
+.detail-artwork-col .painting-frame {
+  padding: 15px;
+}
+
+.detail-artwork-col .painting-frame::after {
+  inset: 14px;
+}
+
+.detail-artwork-col.is-portrait .painting-frame {
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.zoom-hint {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+}
+
+/* Right Side: "My Painting" Description Section */
+.detail-info-col {
+  background: rgba(21, 22, 27, 0.42);
+  border: 1px solid rgba(243, 241, 236, 0.12);
+  padding: clamp(26px, 3.6vw, 44px);
+  box-shadow: 0 18px 46px rgba(10, 11, 16, 0.28);
+  backdrop-filter: blur(4px);
+}
+
+.detail-section-label {
+  margin: 0 0 8px;
+  font-family: var(--font-hand);
+  font-size: 1.45rem;
+  color: var(--accent-warm);
+  letter-spacing: 0.04em;
+}
+
+.detail-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(2rem, 3.3vw, 2.85rem);
+  line-height: 1.1;
+  color: var(--ink-light);
+}
+
+.detail-category-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 14px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--rule-hairline);
+}
+
+.detail-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  background: rgba(243, 241, 236, 0.1);
+  border: 1px solid rgba(243, 241, 236, 0.2);
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.detail-mood-line {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ink-muted);
+}
+
+.detail-description {
+  margin-top: 24px;
+}
+
+.detail-description p {
+  margin: 0 0 16px;
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  line-height: 1.72;
+  color: rgba(243, 241, 236, 0.92);
+}
+
+.detail-description p:last-child {
+  margin-bottom: 0;
+}
+
+.detail-specs {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rule-hairline);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 20px;
+}
+
+.spec-label {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+  margin-bottom: 6px;
+}
+
+.spec-value {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  color: var(--ink-light);
+}
+
+.palette-swatches {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* Prev / Next Painting Bar */
+.detail-nav {
+  max-width: 1240px;
+  margin: 0 auto 72px;
+  padding-top: 28px;
+  border-top: 1px solid var(--rule-hairline);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.detail-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: var(--ink-light);
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  transition: background 0.24s ease, border-color 0.24s ease;
+}
+
+.detail-nav-link:hover {
+  background: rgba(21, 22, 27, 0.42);
+  border-color: rgba(243, 241, 236, 0.16);
+}
+
+.detail-nav-link.next {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.detail-nav-thumb {
+  width: 64px;
+  height: 48px;
+  object-fit: cover;
+  border: 3px solid var(--frame-black);
+  flex-shrink: 0;
+}
+
+.detail-nav-dir {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-warm);
+}
+
+.detail-nav-title {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--ink-light);
+  margin-top: 2px;
+}
+
+.detail-nav-home {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+  text-decoration: none;
+  border: 1px solid rgba(243, 241, 236, 0.22);
+  padding: 10px 18px;
+  border-radius: 999px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.detail-nav-home:hover {
+  color: var(--accent-warm);
+  border-color: var(--accent-warm);
+}
+
+/* Fullscreen Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(12, 13, 18, 0.94);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.26s ease;
+}
+
+.lightbox.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  object-fit: contain;
+  border: 10px solid var(--frame-black);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7);
+}
+
+.lightbox-caption {
+  margin-top: 14px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--ink-muted);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 26px;
+  appearance: none;
+  border: 1px solid rgba(243, 241, 236, 0.3);
+  background: rgba(21, 22, 27, 0.7);
+  color: var(--ink-light);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.45rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.lightbox-close:hover {
+  border-color: var(--accent-warm);
+  color: var(--accent-warm);
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .detail-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .detail-artwork-col {
+    position: static;
+  }
+
+  .detail-nav {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .detail-nav-home {
+    grid-column: 1 / -1;
+    justify-self: center;
+    order: -1;
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --rail-width: 0px;
+  }
+
+  .exhibition-rail {
+    position: relative;
+    left: 0;
+    width: 100%;
+    height: 52px;
+  }
+
+  .exhibition-rail::before {
+    clip-path: polygon(
+      0% 0%, 100% 0%, 100% 88%,
+      92% 96%, 83% 84%, 74% 95%, 65% 83%, 55% 96%, 46% 85%,
+      36% 95%, 26% 84%, 16% 96%, 7% 85%, 0% 94%
+    );
+  }
+
+  .exhibition-rail-text {
+    writing-mode: horizontal-tb;
+    transform: none;
+    font-size: 1.18rem;
+    letter-spacing: 0.14em;
+  }
+
+  .page-shell {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .exhibit-item.align-left,
+  .exhibit-item.align-center,
+  .exhibit-item.align-right {
+    align-items: center;
+  }
+
+  .exhibit-plaque {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .detail-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-nav-link.next {
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .detail-specs {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .exhibit-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

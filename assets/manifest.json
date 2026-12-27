@@ -1,0 +1,342 @@
+[
+  {
+    "id": "p-01",
+    "number": 1,
+    "source": "1.png",
+    "width": 1400,
+    "height": 1050,
+    "orientation": "landscape",
+    "full": "assets/paintings/full/p-01.jpg",
+    "thumb": "assets/paintings/thumbs/p-01.jpg"
+  },
+  {
+    "id": "p-02",
+    "number": 2,
+    "source": "2.png",
+    "width": 1400,
+    "height": 1050,
+    "orientation": "landscape",
+    "full": "assets/paintings/full/p-02.jpg",
+    "thumb": "assets/paintings/thumbs/p-02.jpg"
+  },
+  {
+    "id": "p-03",
+    "number": 3,
+    "source": "3.png",
+    "width": 1400,
+    "height": 1050,
+    "orientation": "landscape",
+    "full": "assets/paintings/full/p-03.jpg",
+    "thumb": "assets/paintings/thumbs/p-03.jpg"
+  },
+  {
+    "id": "p-04",
+    "number": 4,
+    "source": "4.png",
+    "width": 1400,
+    "height": 1050,
+    "orientation": "landscape",
+    "full": "assets/paintings/full/p-04.jpg",
+    "thumb": "assets/paintings/thumbs/p-04.jpg"
+  },
+  {
+    "id": "p-05",
+    "number": 5,
+    "source": "5.png",
+    "width": 1400,
+    "height": 1050,
+    "orientation": "landscape",
+    "full": "assets/paintings/full/p-05.jpg",
+    "thumb": "assets/paintings/thumbs/p-05.jpg"
+  },
+  {
+    "id": "p-06",
+    "number": 6,
+    "source": "Gemini_Generated_Image_.png",
+    "width": 1400,
+    "height": 1057,
+    "orientation": "landscape",
+    "full": "assets/paintings/full/p-06.jpg",
+    "thumb": "assets/paintings/thumbs/p-06.jpg"
+  },
+  {
+    "id": "p-07",
+    "number": 7,
+    "source": "Gemini_Generated_Image_ (1).png",
+    "width": 1098,
+    "height": 1400,
+    "orientation": "portrait",
+    "full": "assets/paintings/full/p-07.jpg",
+    "thumb": "assets/paintings/thumbs/p-07.jpg"
+  },
+  {
+    "id": "p-08",
+    "number": 8,
+    "source": "Gemini_Generated_Image_ (2).png",
+    "width": 1400,
+    "height": 999,
+    "orientation": "landscape",
+    "full": "assets/paintings/full/p-08.jpg",
+    "thumb": "assets/paintings/thumbs/p-08.jpg"
+  },
+  {
+    "id": "p-09",
+    "number": 9,
+    "source": "Gemini_Generated_Image_ (3).png",
+    "width": 1400,
+    "height": 958,
+    "orientation": "landscape",
+    "full": "assets/paintings/full/p-09.jpg",
+    "thumb": "assets/paintings/thumbs/p-09.jpg"
+  },
+  {
+    "id": "p-10",
+    "number": 10,
+    "source": "Gemini_Generated_Image_ (4).png",
+    "width": 1400,
+    "height": 937,
+    "orientation": "landscape",
+    "full": "assets/paintings/full/p-10.jpg",
+    "thumb": "assets/paintings/thumbs/p-10.jpg"
+  },
+  {
+    "id": "p-11",
+    "number": 11,
+    "source": "Gemini_Generated_Image_ (5).png",
+    "width": 1400,
+    "height": 929,
+    "orientation": "landscape",
+    "full": "assets/paintings/full/p-11.jpg",
+    "thumb": "assets/paintings/thumbs/p-11.jpg"
+  },
+  {
+    "id": "p-12",
+    "number": 12,
+    "source": "Gemini_Generated_Image_ (6).png",
+    "width": 1034,
+    "height": 1400,
+    "orientation": "portrait",
+    "full": "assets/paintings/full/p-12.jpg",
+    "thumb": "assets/paintings/thumbs/p-12.jpg"
+  },
+  {
+    "id": "p-13",
+    "number": 13,
+    "source": "Gemini_Generated_Image_ (7).png",
+    "width": 1400,
+    "height": 1049,
+    "orientation": "landscape",
+    "full": "assets/paintings/full/p-13.jpg",
+    "thumb": "assets/paintings/thumbs/p-13.jpg"
+  },
+  {
+    "id": "p-14",
+    "number": 14,
+    "source": "Gemini_Generated_Image_ (8).png",
+    "width": 1049,
+    "height": 1400,
+    "orientation": "portrait",
+    "full": "assets/paintings/full/p-14.jpg",
+    "thumb": "assets/paintings/thumbs/p-14.jpg"
+  },
+  {
+    "id": "p-15",
+    "number": 15,
+    "source": "Gemini_Generated_Image_ (9).png",
+    "width": 1400,
+    "height": 1049,
+    "orientation": "landscape",
+    "full": "assets/paintings/full/p-15.jpg",
+    "thumb": "assets/paintings/thumbs/p-15.jpg"
+  },
+  {
+    "id": "p-16",
+    "number": 16,
+    "source": "Gemini_Generated_Image_ (10).png",
+    "width": 1400,
+    "height": 1049,
+    "orientation": "landscape",
+    "full": "assets/paintings/full/p-16.jpg",
+    "thumb": "assets/paintings/thumbs/p-16.jpg"
+  },
+  {
+    "id": "p-17",
+    "number": 17,
+    "source": "Gemini_Generated_Image_ (11).png",
+    "width": 1049,
+    "height": 1400,
+    "orientation": "portrait",
+    "full": "assets/paintings/full/p-17.jpg",
+    "thumb": "assets/paintings/thumbs/p-17.jpg"
+  },
+  {
+    "id": "p-18",
+    "number": 18,
+    "source": "Gemini_Generated_Image_ (12).png",
+    "width": 1400,
+    "height": 1049,
+    "orientation": "landscape",
+    "full": "assets/paintings/full/p-18.jpg",
+    "thumb": "assets/paintings/thumbs/p-18.jpg"
+  },
+  {
+    "id": "p-19",
+    "number": 19,
+    "source": "Gemini_Generated_Image_ (13).png",
+    "width": 1400,
+    "height": 1049,
+    "orientation": "landscape",
+    "full": "assets/paintings/full/p-19.jpg",
+    "thumb": "assets/paintings/thumbs/p-19.jpg"
+  },
+  {
+    "id": "p-20",
+    "number": 20,
+    "source": "Gemini_Generated_Image_ (14).png",
+    "width": 1400,
+    "height": 1049,
+    "orientation": "landscape",
+    "full": "assets/paintings/full/p-20.jpg",
+    "thumb": "assets/paintings/thumbs/p-20.jpg"
+  },
+  {
+    "id": "p-21",
+    "number": 21,
+    "source": "Gemini_Generated_Image_ (15).png",
+    "width": 1400,
+    "height": 1049,
+    "orientation": "landscape",
+    "full": "assets/paintings/full/p-21.jpg",
+    "thumb": "assets/paintings/thumbs/p-21.jpg"
+  },
+  {
+    "id": "p-22",
+    "number": 22,
+    "source": "Gemini_Generated_Image_ (16).png",
+    "width": 1400,
+    "height": 1049,
+    "orientation": "landscape",
+    "full": "assets/paintings/full/p-22.jpg",
+    "thumb": "assets/paintings/thumbs/p-22.jpg"
+  },
+  {
+    "id": "p-23",
+    "number": 23,
+    "source": "Gemini_Generated_Image_ (17).png",
+    "width": 1049,
+    "height": 1400,
+    "orientation": "portrait",
+    "full": "assets/paintings/full/p-23.jpg",
+    "thumb": "assets/paintings/thumbs/p-23.jpg"
+  },
+  {
+    "id": "p-24",
+    "number": 24,
+    "source": "Gemini_Generated_Image_ (18).png",
+    "width": 1400,
+    "height": 1049,
+    "orientation": "landscape",
+    "full": "assets/paintings/full/p-24.jpg",
+    "thumb": "assets/paintings/thumbs/p-24.jpg"
+  },
+  {
+    "id": "p-25",
+    "number": 25,
+    "source": "Gemini_Generated_Image_ (19).png",
+    "width": 1049,
+    "height": 1400,
+    "orientation": "portrait",
+    "full": "assets/paintings/full/p-25.jpg",
+    "thumb": "assets/paintings/thumbs/p-25.jpg"
+  },
+  {
+    "id": "p-26",
+    "number": 26,
+    "source": "Gemini_Generated_Image_ (20).png",
+    "width": 1400,
+    "height": 1049,
+    "orientation": "landscape",
+    "full": "assets/paintings/full/p-26.jpg",
+    "thumb": "assets/paintings/thumbs/p-26.jpg"
+  },
+  {
+    "id": "p-27",
+    "number": 27,
+    "source": "Gemini_Generated_Image_ (21).png",
+    "width": 1400,
+    "height": 1049,
+    "orientation": "landscape",
+    "full": "assets/paintings/full/p-27.jpg",
+    "thumb": "assets/paintings/thumbs/p-27.jpg"
+  },
+  {
+    "id": "p-28",
+    "number": 28,
+    "source": "Gemini_Generated_Image_ (22).png",
+    "width": 1400,
+    "height": 1049,
+    "orientation": "landscape",
+    "full": "assets/paintings/full/p-28.jpg",
+    "thumb": "assets/paintings/thumbs/p-28.jpg"
+  },
+  {
+    "id": "p-29",
+    "number": 29,
+    "source": "Gemini_Generated_Image_ (23).png",
+    "width": 1400,
+    "height": 1049,
+    "orientation": "landscape",
+    "full": "assets/paintings/full/p-29.jpg",
+    "thumb": "assets/paintings/thumbs/p-29.jpg"
+  },
+  {
+    "id": "p-30",
+    "number": 30,
+    "source": "Gemini_Generated_Image_ (24).png",
+    "width": 1400,
+    "height": 1049,
+    "orientation": "landscape",
+    "full": "assets/paintings/full/p-30.jpg",
+    "thumb": "assets/paintings/thumbs/p-30.jpg"
+  },
+  {
+    "id": "p-31",
+    "number": 31,
+    "source": "Gemini_Generated_Image_ (25).png",
+    "width": 1400,
+    "height": 1049,
+    "orientation": "landscape",
+    "full": "assets/paintings/full/p-31.jpg",
+    "thumb": "assets/paintings/thumbs/p-31.jpg"
+  },
+  {
+    "id": "p-32",
+    "number": 32,
+    "source": "Gemini_Generated_Image_ (26).png",
+    "width": 1400,
+    "height": 1049,
+    "orientation": "landscape",
+    "full": "assets/paintings/full/p-32.jpg",
+    "thumb": "assets/paintings/thumbs/p-32.jpg"
+  },
+  {
+    "id": "p-33",
+    "number": 33,
+    "source": "Gemini_Generated_Image_ (27).png",
+    "width": 1400,
+    "height": 1049,
+    "orientation": "landscape",
+    "full": "assets/paintings/full/p-33.jpg",
+    "thumb": "assets/paintings/thumbs/p-33.jpg"
+  },
+  {
+    "id": "p-34",
+    "number": 34,
+    "source": "Gemini_Generated_Image_ (28).png",
+    "width": 1400,
+    "height": 1049,
+    "orientation": "landscape",
+    "full": "assets/paintings/full/p-34.jpg",
+    "thumb": "assets/paintings/thumbs/p-34.jpg"
+  }
+]
